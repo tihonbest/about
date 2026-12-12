@@ -156,44 +156,6 @@
   }
 })();
 
-// ===== Обратный отсчёт до ближайшего события =====
-document.addEventListener("DOMContentLoaded", () => {
-  const sec = document.getElementById("next-event");
-  if (!sec) return;
-  const card = sec.querySelector("#next-event-container .event");
-  const title = card?.querySelector("h3")?.textContent;
-  const ev = typeof allEvents !== "undefined" && allEvents.find(e => e.title === title);
-  if (!card || !ev) { sec.style.display = "none"; return; }
-
-  const target = new Date(`${ev.date}T${ev.time}`);
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const units = [["d", "дн"], ["h", "ч"], ["m", "мин"], ["s", "с"]];
-  const box = document.createElement("div");
-  box.className = "countdown";
-  box.setAttribute("role", "timer");
-  box.innerHTML = units.map(([k, l]) =>
-    `<div class="cd-cell"><span class="cd-num" data-u="${k}">00</span><span class="cd-label">${l}</span></div>`).join("");
-  card.querySelector(".btn").before(box);
-  const nums = Object.fromEntries(units.map(([k]) => [k, box.querySelector(`[data-u="${k}"]`)]));
-
-  const tick = () => {
-    const s = Math.floor((target - Date.now()) / 1000);
-    if (s <= 0) { box.innerHTML = '<p class="cd-done">Событие уже началось</p>'; clearInterval(timer); return; }
-    const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    for (const k in v) {
-      const t = String(v[k]).padStart(2, "0");
-      if (nums[k].textContent !== t) {
-        nums[k].textContent = t;
-        if (!calm) nums[k].animate(
-          [{ transform: "translateY(-8px)", opacity: 0.3 }, { transform: "none", opacity: 1 }],
-          { duration: 300, easing: "ease-out" });
-      }
-    }
-  };
-  const timer = setInterval(tick, 1000);
-  tick();
-});
-
 // ===== Дипломы: превью в карточках и просмотр на весь экран =====
 (() => {
   const cards = [...document.querySelectorAll(".achievement")];
