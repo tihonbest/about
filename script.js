@@ -23,33 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 2. ЛОГИКА МЕРОПРИЯТИЙ (если есть data.js)
+  // 2. ПОЛНЫЙ СПИСОК МЕРОПРИЯТИЙ (events.html)
   // ==========================================
   if (typeof allEvents !== "undefined") {
-    
-    // А) Ближайшее событие на главной
-    const nextContainer = document.getElementById("next-event-container");
-    if (nextContainer) {
-      const today = new Date(); today.setHours(0,0,0,0);
-      const futureEvents = allEvents.filter(ev => new Date(ev.date) >= today).sort((a, b) => new Date(a.date) - new Date(b.date));
-
-      if (futureEvents.length === 0) {
-        nextContainer.parentElement.style.display = "none";
-      } else {
-        const next = futureEvents[0];
-        const dateObj = new Date(next.date);
-        const formattedDate = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-        nextContainer.innerHTML = `
-          <article class="event glass next reveal">
-            <h3>${next.title}</h3>
-            <p><strong>Дата:</strong> ${formattedDate}, ${next.time}</p>
-            <a href="${next.link}" target="_blank" rel="noopener noreferrer" class="btn">${next.linkText}</a>
-          </article>
-        `;
-        // Принудительно показываем добавленную карточку
-        setTimeout(() => nextContainer.querySelector('.event').classList.add('visible'), 100);
-      }
-    }
 
     // Б) Полный список на events.html
     const eventsListContainer = document.getElementById("events-list");
