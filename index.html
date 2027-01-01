@@ -1,167 +1,52 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тихон — Портфолио</title>
-  <meta name="description" content="Портфолио Тихона: веб-разработка, Python, электроника, учебные проекты, достижения и олимпиады.">
-  <meta name="theme-color" content="#0b0f17">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Тихон — Портфолио">
-  <meta property="og:description" content="Веб-разработка, Python и электроника. Проекты, достижения на НТО и технические интересы.">
-  <meta property="og:url" content="https://tihonbest.github.io/about/">
-  <link rel="canonical" href="https://tihonbest.github.io/about/">
-  <meta property="og:image" content="https://tihonbest.github.io/images/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="fx.css">
-<style>
-:root{--ink:#eaf1ff;--muted:#9aaac1;--line:#ffffff24;--accent:#78aaff}body{background:#080d17!important;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#080d17e8!important;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.logo{letter-spacing:.18em;font-size:12px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height: min(850px,90svh);display:flex;align-items:center;background:radial-gradient(ellipse at 78% 45%,#142b50 0%,#080d17 65%)!important}.hero .container{position:relative;z-index:2;pointer-events:none;width:100%}.hero-content{max-width:650px!important;pointer-events:auto}.hero h1{font-size:clamp(52px,9vw,132px)!important;line-height:.92!important;letter-spacing:-.075em!important;font-weight:750!important}.hero h1 span{color:#a8c8ff!important}.hero p{max-width:34ch;color:#c3d0e3!important;font-size:clamp(16px,2vw,21px)}.hero-label{letter-spacing:.2em;text-transform:uppercase;font-size:11px!important}.hero .btn{margin-top:20px}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.scene-index{position:absolute;right:5%;bottom:5%;z-index:2;font:11px monospace;letter-spacing:.15em;color:#a8c8ff}.section-title{font-size:clamp(36px,6vw,78px)!important;letter-spacing:-.055em;line-height:1.04}.section-desc{color:var(--muted)!important}.glass{border:1px solid var(--line)!important;border-radius:4px!important;background:#101827!important;box-shadow:none!important}.project-image{border-radius:0!important}.btn{border-radius:3px!important}.project h3,.achievement h3{letter-spacing:-.025em}.project{transition:transform .3s,border-color .3s!important}.project:hover{transform:translateY(-5px);border-color:#78aaff!important}.story{background:#080d17!important}.story-visual{background:radial-gradient(ellipse,#142b50,transparent 70%)!important}.editorial-note{font:11px monospace;letter-spacing:.16em;color:#a8c8ff;margin-bottom:16px}footer{border-top:1px solid var(--line)}@media(max-width:700px){.hero{min-height:82svh;align-items:flex-end;padding-bottom:90px!important}.hero canvas{opacity:.85}.hero-content{background:linear-gradient(transparent,#080d17c9);padding-top:20px}.hero h1{font-size:clamp(52px,13vw,86px)!important}.scene-index{bottom:24px}.hero p{font-size:16px!important}}@media(prefers-reduced-motion:reduce){.project{transition:none!important}}
-</style>
-<style>
-:root{color-scheme:dark}html{scroll-behavior:smooth}body{overflow-x:hidden}main>section:not(.hero):not(.story){padding-block:clamp(65px,10vw,140px)}.section-title:before{display:block;font:11px monospace;letter-spacing:.2em;color:#78aaff;margin-bottom:18px;content:"INDEX / ENGINEERING"}#projects .section-title:before{content:"03 / SELECTED WORK"}#achievements .section-title:before{content:"02 / MILESTONES"}#map .section-title:before{content:"01 / JOURNEY"}.projects{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:18px!important}.projects .project{grid-column:span 6;min-width:0;padding:24px!important}.projects .project:nth-child(2){grid-column:span 12;display:grid;grid-template-columns:1.4fr 1fr;column-gap:32px;align-content:center}.projects .project:nth-child(2) .project-image{grid-row:span 5;height:100%;min-height:240px}.project-image img{width:100%;height:100%;object-fit:cover}.project-image{background:#0b1424}.lab{position:relative;border-block:1px solid #ffffff24;background:#0b1220}.lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.lab canvas{width:100%;height:380px;display:block;border:1px solid #ffffff24;background:radial-gradient(ellipse,#162d4c,#080d17 75%);touch-action:pan-y}.lab-controls{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.lab-controls button{background:transparent;color:#b9ccec;border:1px solid #50617a;padding:12px 18px;font:12px monospace;cursor:pointer}.lab-controls button[aria-pressed=true]{background:#a8c8ff;color:#080d17}.lab-status{font:11px monospace;color:#a8c8ff;letter-spacing:.1em}.project-code{font:11px monospace;color:#78aaff;letter-spacing:.12em}.project-search{border-radius:0!important}.project a:focus-visible,.lab button:focus-visible{outline:2px solid #a8c8ff;outline-offset:4px}@media(max-width:700px){.lab-layout{grid-template-columns:1fr}.lab canvas{height:290px}.projects .project,.projects .project:nth-child(2){grid-column:span 12;display:block}.projects .project:nth-child(2) .project-image{min-height:0;height:auto}.projects .project{padding:16px!important}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body>
-
-  <div class="progress" id="progress"></div>
-
-  <header>
-    <nav>
-      <div class="logo">TIKHON<span> / PORTFOLIO</span></div>
-      <div class="nav-links">
-        <a href="#map">Путь</a>
-        <a href="#achievements">Достижения</a>
-        <a href="#projects">Проекты</a><a href="#lab">Лаборатория</a>
-        <a href="events.html">Мероприятия</a>
-      </div>
-      <a href="#contact-plate" class="btn nav-contact">Контакты</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ГЕРОЙ -->
-    <section class="hero"><canvas id="particle-scene" aria-hidden="true"></canvas><div class="scene-index" aria-hidden="true">01 / PARTICLE FIELD · INTERACTIVE</div>
-      <div class="container">
-        <div class="hero-content reveal">
-          <div class="hero-label">ENGINEERING / DIGITAL PORTFOLIO</div>
-          <h1>Создаю.<br><span>Исследую.</span></h1>
-          <p>Я Тихон. Изучаю программирование и электронику, превращаю идеи в работающие проекты.</p>
-          <a href="#map" class="btn">Исследовать портфолио →</a>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title reveal">Мои технологии</h2>
-        <p class="section-desc reveal">Инструменты, с которыми я работаю.</p>
-      </div>
-
-      <!-- Обертка для бегущей строки (на всю ширину экрана) -->
-      <div class="marquee">
-        <div class="marquee-track" id="skills-track">
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1018"><title>Тихон — инженерное портфолио</title><meta name="description" content="Проекты Тихона: программирование, веб-разработка, электроника и инженерные олимпиады."><meta property="og:title" content="Тихон — инженерное портфолио"><meta property="og:description" content="Программирование, электроника и собственные проекты."><meta property="og:type" content="website"><link rel="canonical" href="https://tihonbest.github.io/about/"><style>:root{color-scheme:dark;--bg:#0b1018;--panel:#111a25;--text:#edf2f8;--muted:#a3b2c3;--line:#2a394a;--accent:#79b9ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font:Arial,'Helvetica Neue',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}[hidden]{display:none!important}.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}.skip{position:absolute;top:-100px;left:10px;z-index:100;background:var(--accent);color:#080d17;padding:12px}.skip:focus{top:10px}#progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:50;width:0}header{position:sticky;top:0;z-index:20;background:#0b1018f0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:68px;display:flex;align-items:center;gap:24px;justify-content:space-between}.brand{font:700 13px var(--mono);white-space:nowrap;letter-spacing:.04em}.brand span{font-weight:400;color:var(--accent)}#navlinks{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--muted)}#navlinks a:hover,#navlinks a.active,.github:hover{color:var(--accent)}.github{font:13px var(--mono)}#menu{display:none}.hero{border-bottom:1px solid var(--line);overflow:hidden}.hero-grid{min-height:min(680px,calc(100svh - 105px));display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:24px;padding-block:48px}.intro{position:relative;z-index:1}.eyebrow,.category{font:12px/1.5 var(--mono);letter-spacing:.07em;color:var(--accent)}h1,h2,h3{margin:0;font-weight:700;line-height:1.04;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,116px);margin:24px 0}h1 span{color:var(--accent)}h2{font-size:clamp(38px,5vw,70px)}h3{font-size:32px}p{margin:0}.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--muted);max-width:40ch}.primary{display:inline-flex;align-items:center;gap:28px;color:#07121f;background:var(--accent);font-weight:700;padding:15px 20px;margin-top:28px;min-height:48px}.primary:hover{background:#b0d7ff}.hero-figure,.chip-figure,.demo-grid figure{margin:0;position:relative;min-width:0}canvas{display:block;width:100%;height:clamp(280px,42vw,560px);background:linear-gradient(#20354b44 1px,transparent 1px),linear-gradient(90deg,#20354b44 1px,transparent 1px),radial-gradient(ellipse at center,#172b40 0%,#0b1018 72%);background-size:32px 32px,32px 32px,100% 100%;border:1px solid var(--line)}figcaption{font:11px/1.5 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px;padding-block:12px}.scene-button{position:absolute;bottom:48px;right:12px;border:1px solid var(--line);background:#0b1018d9;color:var(--accent);padding:8px 10px;font:12px var(--mono)}.strip{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono);padding-block:16px}.section{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:24px;margin-bottom:36px}.section-head p{color:var(--muted);max-width:36ch}.search{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--muted);font-size:13px}.search input{border:1px solid var(--line);background:#101925;color:var(--text);padding:13px 15px;width:min(100%,380px);border-radius:0}.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project{border:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden;perspective:900px}.featured{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:stretch}.project-image{background:#0b1018;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}.featured .project-image{aspect-ratio:auto;min-height:300px}.project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.project:hover img{transform:scale(1.035)}.project-copy{padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}.project-copy h3{font-size:clamp(28px,4vw,46px)}.project-copy p,.tags{color:var(--muted)}.tags{font:11px var(--mono);letter-spacing:.04em}.link,.btn{color:var(--accent);font-weight:bold;display:inline-block;border-bottom:1px solid var(--line);padding-block:6px}.link.secondary{font-size:13px;color:var(--muted);font-weight:400}.demo-band{background:#0e1722;border-block:1px solid var(--line);padding-block:64px}.demo-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px}.demo-grid h2{margin:16px 0}.demo-grid canvas{height:clamp(250px,32vw,400px)}.day-buttons,.stage-controls{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}.day-buttons button,.stage-controls button{background:transparent;color:var(--muted);border:1px solid var(--line);padding:10px 15px;font:13px var(--mono)}button[aria-pressed=true]{color:#08121e;background:var(--accent);border-color:var(--accent)}#day-result{font:16px var(--mono);color:var(--accent);margin-bottom:12px}small{color:var(--muted)}.story-section{border-bottom:1px solid var(--line);padding-top:80px}.story-heading{margin-bottom:0}.story-track{height:230vh;position:relative;overflow:clip}.story-pin{position:sticky;top:68px;min-height:calc(100svh - 68px);display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center;padding-block:28px}.story-panel h3{font-size:clamp(28px,4.2vw,54px);margin:18px 0}.story-panel>p:not(.eyebrow){color:var(--muted);max-width:38ch}.track{height:2px;background:var(--line);width:100%;margin-top:30px}.track span{display:block;height:100%;width:0;background:var(--accent)}.chip-figure canvas{height:min(55vh,540px);min-height:300px}.tech-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.tech-list>div{padding:24px 20px 24px 0;border-bottom:1px solid var(--line)}.tech-list h3{font-size:23px;margin-bottom:8px}.tech-list p{color:var(--muted);font:13px var(--mono)}.achievements-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.achievement{min-width:0;border-top:1px solid var(--line);padding:26px 0}.achievement-year,.map-date{font:13px var(--mono);color:var(--accent);margin-bottom:12px}.achievement h3,.map-card h3{font-size:24px;line-height:1.2;margin-bottom:12px}.achievement p,.map-card p{color:var(--muted);margin-bottom:12px}.diploma{display:block;width:100%;aspect-ratio:16/8;object-fit:contain;background:#121d2b;margin-bottom:20px}.map-item{display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:1px solid var(--line);padding:22px 0}.map-dot{display:none}.map-card p{margin-bottom:0}.contact{padding-block:80px}.contact p{color:var(--muted);margin-top:20px}.contact details{margin-top:24px;color:var(--muted)}summary{cursor:pointer}.contact-info{display:flex;align-items:center;gap:16px;margin-top:16px}.contact-info img{width:80px;height:80px;object-fit:cover}.contact-info a{color:var(--accent)}footer{display:flex;justify-content:space-between;padding-block:24px;color:var(--muted);font:12px var(--mono)}@media(max-width:900px){#navlinks{gap:13px}.brand span{display:none}.hero-grid{gap:14px}.wrap{width:calc(100% - 44px)}}@media(max-width:700px){.wrap{width:calc(100% - 32px)}nav{height:58px;gap:12px}.brand span{display:inline}.github{margin-left:auto}#menu{display:inline-block;border:1px solid var(--line);color:var(--text);background:transparent;padding:6px 11px;order:3}#navlinks{display:none;position:absolute;top:58px;inset-inline:0;background:#0b1018;border-bottom:1px solid var(--line);padding:16px 24px;flex-direction:column;align-items:stretch;font-size:16px;gap:0}#navlinks.open{display:flex}#navlinks a{padding:10px 0}.hero-grid{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:42px 14px;gap:26px}h1{font-size:clamp(56px,12vw,82px);margin-block:18px}.hero-figure canvas{height:300px}.strip{font-size:10px}.section-head,.demo-grid,.featured,.story-pin{grid-template-columns:1fr;gap:20px}.projects,.achievements-grid{grid-template-columns:1fr}.featured .project-image{min-height:0;aspect-ratio:16/10}.section-head{align-items:start}.story-track{height:auto;overflow:visible}.story-pin{position:relative;top:auto;min-height:0;padding-block:24px 40px}.chip-figure canvas{height:300px;min-height:0}.story-section{padding-top:60px}.map-item{grid-template-columns:80px 1fr;gap:12px}.tech-list h3{font-size:19px}.tech-list p{font-size:11px}.scene-button{bottom:45px}figcaption{font-size:10px}.search span{white-space:nowrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story-track{height:auto;overflow:visible}.story-pin{position:relative;min-height:0;top:auto;padding-block:40px}.project-image img{transition:none}}</style></head>
+<body><a class="skip" href="#projects">К проектам</a><div id="progress"></div><header><nav class="wrap"><a class="brand" href="#top">TIKHON<span> / ENGINEERING</span></a><button id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Открыть меню">☰</button><div id="navlinks"><a href="#projects">Проекты</a><a href="#story">Инженерия</a><a href="#achievements">Достижения</a><a href="#map">Мой путь</a><a href="events.html">Мероприятия</a></div><a class="github" href="https://github.com/tihonbest" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid"><div class="intro"><p class="eyebrow">Личное инженерное портфолио</p><h1>От идеи<br>к <span>системе.</span></h1><p class="lead">Я Тихон. Изучаю программирование, электронику и создаю собственные приложения и устройства.</p><a href="#projects" class="primary">Смотреть проекты <span>↗</span></a></div><figure class="hero-figure"><canvas id="hero-scene" aria-hidden="true"></canvas><figcaption><span>Вычислительная система</span><span id="hero-state">Частицы → микросхема</span></figcaption><button id="replay" class="scene-button" aria-label="Повторить сборку микросхемы">↻ Повторить сборку</button></figure></div><div class="wrap strip"><span>Разработка</span><span>Электроника</span><span>Исследования</span></div></section>
+<section id="projects" class="wrap section"><div class="section-head"><h2>Проекты</h2><p>Приложения, которые решают конкретные задачи.</p></div><div class="search"><input id="search" type="search" placeholder="Поиск по проектам" aria-label="Поиск по проектам"><span id="search-count" aria-live="polite">3 проекта</span></div><div id="projects-grid" class="projects">
+<article class="project featured"><div class="project-image"><img loading="lazy" src="images/planer.jpg" alt="Интерфейс Planner"></div><div class="project-copy"><span class="category">Образовательное приложение</span><h3>Planner</h3><p>Нагрузкометр школьника: анализ учебной нагрузки, планирование расписания и распределение дел по неделе.</p><div class="tags">HTML · CSS · JavaScript · PWA</div><a class="link" href="https://tihonbest.github.io/planner/" target="_blank" rel="noopener">Открыть приложение ↗</a><a class="link secondary" href="#planner-model">Как визуализируется нагрузка ↓</a></div></article>
+<article class="project"><div class="project-image"><img loading="lazy" src="images/Wordglass.jpg" alt="Интерфейс Wordglass"></div><div class="project-copy"><span class="category">Изучение языков</span><h3>Wordglass</h3><p>Тренажёр английских слов с карточками и отслеживанием прогресса.</p><div class="tags">HTML · CSS · JavaScript</div><a class="link" href="https://tihonbest.github.io/Wordglass" target="_blank" rel="noopener">Открыть приложение ↗</a></div></article>
+<article class="project"><div class="project-image"><img loading="lazy" src="images/MarkIt.jpg" alt="Интерфейс MarkIt"></div><div class="project-copy"><span class="category">Учебные инструменты</span><h3>MarkIt</h3><p>Калькулятор среднего балла и прогноз итоговой оценки по предмету.</p><div class="tags">HTML · CSS · JavaScript</div><a class="link" href="https://tihonbest.github.io/markit" target="_blank" rel="noopener">Открыть приложение ↗</a></div></article>
+</div><p id="no-results" hidden>Ничего не найдено.</p></section>
+<section id="planner-model" class="demo-band"><div class="wrap demo-grid"><div><p class="eyebrow">Planner / модель данных</p><h2>Расписание<br>как данные.</h2><p class="lead">Пример визуального представления учебной нагрузки: высота столбца отражает условный индекс дня. Выбери день, чтобы рассмотреть его.</p><div class="day-buttons" role="group" aria-label="День недели"><button data-day="0" aria-pressed="false">Пн</button><button data-day="1" aria-pressed="false">Вт</button><button data-day="2" aria-pressed="true">Ср</button><button data-day="3" aria-pressed="false">Чт</button><button data-day="4" aria-pressed="false">Пт</button></div><p id="day-result" aria-live="polite">Среда · 8 из 10</p><small>Демонстрационные значения, не реальные данные расписания.</small></div><figure><canvas id="chart-scene" aria-hidden="true"></canvas><figcaption>Пространственная модель недельной нагрузки</figcaption></figure></div></section>
+<section id="story" class="story-section"><div class="wrap section-head story-heading"><h2>Внутри устройства.</h2><p>От платы до алгоритма. Прокручивай страницу или выбери этап.</p></div><div class="story-track" id="story-track"><div class="story-pin wrap"><div class="story-panel"><p class="eyebrow">Как устроена система</p><h3 id="story-title">Аппаратная часть</h3><p id="story-description">Печатная плата соединяет компоненты: питание, сигналы и интерфейсы.</p><div class="stage-controls" role="group" aria-label="Слои устройства"><button data-stage="0" aria-pressed="true">Плата</button><button data-stage="1" aria-pressed="false">Микросхема</button><button data-stage="2" aria-pressed="false">Алгоритм</button></div><div class="track"><span id="story-progress"></span></div></div><figure class="chip-figure"><canvas id="chip-scene" aria-hidden="true"></canvas><figcaption>Условная схема устройства · не монтажный чертёж</figcaption></figure></div></div></section>
+<section id="skills" class="wrap section"><div class="section-head"><h2>Технологии</h2><p>Инструменты, с которыми я работаю.</p></div><div class="tech-list"><div><h3>Веб-разработка</h3><p>HTML / CSS / JavaScript</p></div><div><h3>Программирование</h3><p>Python / C++</p></div><div><h3>Электроника</h3><p>Arduino / микроконтроллеры</p></div><div><h3>Инструменты</h3><p>Git / GitHub / VS Code</p></div></div></section>
+<section id="achievements" class="wrap section"><div class="section-head"><h2>Достижения</h2><p>Олимпиады и инженерные конкурсы.</p></div><div class="achievements-grid">
           
-          <!-- Первый набор карточек -->
-          <div class="skill glass">
-            <div class="skill-icon">🌐</div>
-            <h3>HTML</h3>
-            <p>Структура веб-страниц.</p>
+          <div class="achievement">
+            <div class="achievement-year">2023</div>
+            <h3>Финал НТО</h3>
+            <p>Интерес к олимпиаде НТО, участие и успешный выход в финал.</p>
+            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/828c6883-40e5-4785-ac0e-67e0f7fb6890/bcf54a48-ae92-44c7-b9da-87bfb1a072ff.pdf" target="_blank" rel="noopener noreferrer" class="btn">Смотреть диплом →</a>
           </div>
-          <div class="skill glass">
-            <div class="skill-icon">🎨</div>
-            <h3>CSS</h3>
-            <p>Стилизация и дизайн.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">⚙️</div>
-            <h3>JavaScript</h3>
-            <p>Интерактивность.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">🐍</div>
-            <h3>Python</h3>
-            <p>Алгоритмы.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">🔀</div>
-            <h3>Git</h3>
-            <p>Контроль версий.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">🐙</div>
-            <h3>GitHub</h3>
-            <p>Хранение проектов.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">💻</div>
-            <h3>VS Code</h3>
-            <p>Среда разработки.</p>
-          </div>
-          <div class="skill glass">
-            <div class="skill-icon">➕</div>
-            <h3>С++</h3>
-            <p>Микроконтроллеры.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-
-    <!-- КИНОМАТИЧЕСКАЯ СЦЕНА: от идеи к устройству -->
-    <section class="story" id="story" aria-label="От идеи к устройству">
-      <div class="story-intro">
-        <span class="story-kicker">ОТ ИДЕИ К РЕЗУЛЬТАТУ</span>
-        <h2>Любопытство превращается<br><span>в работающие вещи.</span></h2>
-        <p>Прокрути, чтобы увидеть, как мысль становится технологией.</p>
-      </div>
-      <div class="story-track">
-        <div class="story-pin">
-          <div class="story-copy">
-            <article class="story-step is-active" data-step="0">
-              <span>01 / ИНТЕРЕС</span><h3>Сначала — вопрос.</h3>
-              <p>Почему электронные устройства работают именно так? Желание разобраться стало отправной точкой.</p>
-            </article>
-            <article class="story-step" data-step="1">
-              <span>02 / ИССЛЕДОВАНИЕ</span><h3>Понять устройство.</h3>
-              <p>Программирование, схемотехника и эксперименты помогают превратить любопытство в знания.</p>
-            </article>
-            <article class="story-step" data-step="2">
-              <span>03 / СОЗДАНИЕ</span><h3>Собрать своё.</h3>
-              <p>От цифровых песочных часов до веб-приложений — идеи обретают форму в собственных проектах.</p>
-            </article>
+          <div class="achievement">
+            <div class="achievement-year">2024</div>
+            <h3>Финал НТО</h3>
+            <p>Интерес к олимпиаде НТО, участие и успешный выход в финал.</p>
+            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/207912ef-6c63-46c0-b9ad-2615f9b2b4b6/c035bbc4-be9c-4f96-a35c-51ac369cb706.pdf" target="_blank" rel="noopener noreferrer" class="btn">Смотреть диплом →</a>
           </div>
-          <div class="story-visual" aria-hidden="true">
-            <div class="story-orbit orbit-a"></div><div class="story-orbit orbit-b"></div>
-            <div class="chip-scene">
-              <div class="chip-layer chip-shadow"></div>
-              <div class="chip-layer chip-board"><i></i><i></i><i></i><i></i></div>
-              <div class="chip-layer chip-core"><span>IDEA</span></div>
-              <div class="chip-layer chip-glass"></div>
-              <div class="chip-pins"></div>
-            </div>
-            <div class="story-caption">TINKER · BUILD · LEARN</div>
-          </div>
-          <div class="story-progress"><i></i></div>
-          <div class="story-counter">01 <b>/</b> 03</div>
-        </div>
-      </div>
-    </section>
 
-    <!-- КАРТА ПУТИ -->
-    <section id="map">
-      <div class="container">
-        <h2 class="section-title reveal">Мой путь</h2>
-        <p class="section-desc reveal">История моего развития в технологиях.</p>
-        
-        <div class="map reveal">
+          <div class="achievement">
+            <div class="achievement-year">2024</div>
+            <h3>Призёр финала</h3>
+            <p>Выход в финал, призёр финала.</p>
+            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/666c7465-414a-4f74-902a-39b24e71e6e0/08bd9738-e6d1-416c-babe-5efc76679fee.pdf" target="_blank" rel="noopener noreferrer" class="btn">Смотреть диплом →</a>
+          </div>
+
+          <div class="achievement">
+            <div class="achievement-year">2025</div>
+            <h3>Конкурс Талант НТО Инженерия</h3>
+            <p>Призёр конкурса «Талант НТО» в направлении «Инженерия».</p>
+            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/8d052f61-a1f5-45df-8dbd-9b9fffcd268d/34be9bd5-dc40-4397-aac5-ebffe7afd396.pdf" target="_blank" rel="noopener noreferrer" class="btn">Смотреть диплом →</a>
+          </div>
+
+        </div></section>
+<section id="map" class="wrap section"><div class="section-head"><h2>Мой путь</h2><p>Как менялись мои интересы и навыки.</p></div><div class="map">
           <div class="map-item">
             <div class="map-dot"></div>
             <div class="map-date">ЭТАП 01</div>
-            <div class="map-card glass">
+            <div class="map-card">
               <h3>Первые шаги</h3>
               <p>С детства мне нравилась электроника. Хотелось разобраться, почему всё именно так работает.</p>
             </div>
@@ -170,7 +55,7 @@
           <div class="map-item">
             <div class="map-dot"></div>
             <div class="map-date">ЭТАП 02</div>
-            <div class="map-card glass">
+            <div class="map-card">
               <h3>Изучение Python</h3>
               <p>Начав знакомство с НТО, я узнал об этом удобном языке программирования.</p>
             </div>
@@ -179,7 +64,7 @@
           <div class="map-item">
             <div class="map-dot"></div>
             <div class="map-date">ЭТАП 03</div>
-            <div class="map-card glass">
+            <div class="map-card">
               <h3>Изучение C++</h3>
               <p>C++ пригодился для написания программ на Arduino.</p>
             </div>
@@ -188,161 +73,42 @@
           <div class="map-item">
             <div class="map-dot"></div>
             <div class="map-date">ЭТАП 04</div>
-            <div class="map-card glass">
+            <div class="map-card">
               <h3>Создание и защита проекта "Цифровые песочные часы"</h3>
-              <p>В этом проекте были объединены 2 моих знания языка Python и C++, а также я научился качественно паять.</p>
+              <p>Объединил Python, C++ и практическую работу с электроникой, освоил пайку.</p>
             </div>
           </div>
 
           <div class="map-item">
             <div class="map-dot"></div>
             <div class="map-date">СЕЙЧАС</div>
-            <div class="map-card glass">
+            <div class="map-card">
               <h3>Веб-разработка</h3>
               <p>Начал изучать HTML, CSS и JavaScript. Создал собственный сайт-портфолио.</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ДОСТИЖЕНИЯ -->
-    <section id="achievements">
-      <div class="container">
-        <h2 class="section-title reveal">Достижения</h2>
-        <p class="section-desc reveal">Мои результаты и участие в олимпиадах.</p>
-        
-        <div class="achievements-grid">
-          
-          <div class="achievement glass reveal">
-            <div class="achievement-year">2023</div>
-            <h3>Финал НТО</h3>
-            <p>Интерес к олимпиаде НТО, участие и успешный выход в финал.</p>
-            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/828c6883-40e5-4785-ac0e-67e0f7fb6890/bcf54a48-ae92-44c7-b9da-87bfb1a072ff.pdf" target="_blank" class="btn">Смотреть диплом →</a>
-          </div>
-
-          <div class="achievement glass reveal">
-            <div class="achievement-year">2024</div>
-            <h3>Финал НТО</h3>
-            <p>Интерес к олимпиаде НТО, участие и успешный выход в финал.</p>
-            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/207912ef-6c63-46c0-b9ad-2615f9b2b4b6/c035bbc4-be9c-4f96-a35c-51ac369cb706.pdf" target="_blank" class="btn">Смотреть диплом →</a>
-          </div>
-
-          <div class="achievement glass reveal">
-            <div class="achievement-year">2024</div>
-            <h3>Призер финала</h3>
-            <p>Выход в финал, призер финала.</p>
-            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/666c7465-414a-4f74-902a-39b24e71e6e0/08bd9738-e6d1-416c-babe-5efc76679fee.pdf" target="_blank" class="btn">Смотреть диплом →</a>
-          </div>
-
-          <div class="achievement glass reveal">
-            <div class="achievement-year">2025</div>
-            <h3>Конкурс Талант НТО Инженерия</h3>
-            <p>Призер конкурса «Талант НТО» в направлении «Инженерия».</p>
-            <a href="https://diploma.kruzhok.org/s3/talent-diploma-service/8d052f61-a1f5-45df-8dbd-9b9fffcd268d/34be9bd5-dc40-4397-aac5-ebffe7afd396.pdf" target="_blank" class="btn">Смотреть диплом →</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ПРОЕКТЫ -->
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title reveal">Проекты</h2>
-        <p class="section-desc reveal">То, что я уже сделал.</p>
-
-        <label class="project-search reveal">
-          <span class="project-search-icon" aria-hidden="true">⌕</span>
-          <input id="project-search" type="search" placeholder="Найти проект или технологию..." autocomplete="off" aria-label="Поиск по проектам">
-          <span class="project-search-hint">⌘ K</span>
-        </label>
-        <p class="project-search-count" id="project-search-count" aria-live="polite"></p>
-
-        <div class="projects" id="projects-grid">
-          
-          <div class="project glass reveal">
-            <div class="project-image"><img src="images/Wordglass.jpg" alt="Wordglass"></div>
-            <h3>📚 Wordglass</h3>
-            <p>Тренажер английских слов с карточками и прогрессом.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">JS</span><span class="tag">CSS</span></div>
-            <a href="https://tihonbest.github.io/Wordglass" target="_blank" class="btn">Посмотреть →</a>
-          </div>
-
-          <div class="project glass reveal">
-            <div class="project-image"><img src="images/planer.jpg" alt="Planner"></div>
-            <h3>📝 Индикатор сложности расписания</h3>
-            <p>Школьный веб-планер, который помогает оценить учебную 
-              нагрузку на каждый день и распределить дела в течение недели.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">JS</span><span class="tag">CSS</span></div>
-            <a href="https://tihonbest.github.io/planner/" target="_blank" class="btn">Посмотреть →</a>
-          </div>
-
-          <div class="project glass reveal">
-            <div class="project-image"><img src="images/MarkIt.jpg" alt="MarkIt"></div>
-            <h3>📈 MarkIt — Калькулятор оценок</h3>
-            <p>MarkIt — это простой и умный веб-калькулятор, который помогает 
-              засчитывать средний балл и спрогнозировать итоговую оценку по предметам.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">JS</span><span class="tag">CSS</span></div>
-            <a href="https://tihonbest.github.io/markit" target="_blank" class="btn">Посмотреть →</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-<section class="lab" id="lab"><div class="container lab-layout"><div><div class="editorial-note">04 / INTERACTIVE LABORATORY</div><h2 class="section-title">Материя.<br>Код. Форма.</h2><p class="section-desc">Одна система частиц, несколько пространственных форм. Выбери состояние и наблюдай, как геометрия перестраивается.</p><div class="lab-controls" role="group" aria-label="Форма частиц"><button type="button" data-shape="0" aria-pressed="true">01 Сфера</button><button type="button" data-shape="1" aria-pressed="false">02 Тор</button><button type="button" data-shape="2" aria-pressed="false">03 Куб</button><button type="button" data-shape="3" aria-pressed="false">04 Распад</button></div><p class="lab-status" id="lab-status" aria-live="polite">SYSTEM / SPHERE</p></div><canvas id="lab-canvas" aria-label="Интерактивная пространственная модель частиц"></canvas></div></section>
-<!-- ПЛАШКА-ТРАНСФОРМЕР -->
-    <section id="contact-plate">
-      <div class="container reveal">
-        
-        <div class="contact-box glass" id="myContactCard">
-          
-          <!-- ЗАКРЫТОЕ СОСТОЯНИЕ (видно по умолчанию) -->
-          <div class="contact-closed">
-            <h2 class="section-title">На связи</h2>
-            <p class="section-desc">Посмотреть исходный код, проекты или связаться со мной.</p>
-            <div class="buttons-row">
-              <a href="https://github.com/tihonbest" target="_blank" class="btn" onclick="event.stopPropagation();">Мой GitHub ↗</a>
-              <button class="btn secondary" onclick="event.stopPropagation(); document.getElementById('myContactCard').classList.add('is-open');">Открыть контакты</button>
-            </div>
-          </div>
-
-          <!-- ОТКРЫТОЕ СОСТОЯНИЕ (появляется при клике) -->
-          <div class="contact-open">
-            <button class="close-btn" onclick="event.stopPropagation(); document.getElementById('myContactCard').classList.remove('is-open');">✕</button>
-            
-            <div class="contact-flex">
-              <!-- Фото (замени images/avatar.jpg на свой путь) -->
-              <img src="images/photo.jpg" alt="Тихон Сергеевич" class="avatar">
-              
-              <div class="contact-info">
-                <h2>Тихон Сергеевич</h2>
-                <p></p>
-                
-                <div class="contact-links">
-                  <a href="https://github.com/tihonbest" target="_blank" class="contact-link">🐙 GitHub</a>
-                  <a href="mailto:tihon848@icloud.com" class="contact-link">✉️ Email</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    © 2026 Тихон. Создано с интересом к технологиям.
-  </footer>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
-  <script src="fx.js"></script>
-<script>
-(()=>{const c=document.getElementById('particle-scene');if(!c)return;const ctx=c.getContext('2d');if(!ctx)return;const hero=c.parentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let w=0,h=0,dpr=1,visible=true,frame=0;const mobile=matchMedia('(max-width:700px)').matches,N=mobile?850:1900,pts=[];let seed=712;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<N;i++){let a=i*2.39996323,z=1-2*(i+.5)/N,r=Math.sqrt(1-z*z),u=rand(),v=rand(),q=rand();pts.push({x:r*Math.cos(a),y:z,z:r*Math.sin(a),bx:(u-.5)*2,by:(v-.5)*2,bz:(q-.5)*2,phase:rand()*6.283,size:.55+rand()*1.25})}function resize(){const b=hero.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(devicePixelRatio||1,1.75);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(reduce)draw(0)}let mx=0,my=0;hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/w-.5;my=(e.clientY-b.top)/h-.5},{passive:true});function draw(ms){if(!w||!h)return;ctx.clearRect(0,0,w,h);const t=reduce?0:ms*.00035,p=reduce?0:Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/(h*.85))),m=Math.sin(p*Math.PI),cx=w*(mobile?.52:.77),cy=h*(mobile?.28:.47),scale=Math.min(w*(mobile?.35:.24),h*.34),a=t+mx*.5,co=Math.cos(a),si=Math.sin(a),tilt=.24+my*.3;const buckets=[[],[],[],[]];for(const o of pts){const wave=1+.055*Math.sin(t*3+o.phase),spread=m*.8;let x=o.x*wave*(1-m)+o.bx*m+Math.sin(o.phase+t)*spread,y=o.y*wave*(1-m)+o.by*m,z=o.z*wave*(1-m)+o.bz*m;let X=x*co-z*si,Z=x*si+z*co,Y=y*Math.cos(tilt)-Z*Math.sin(tilt);Z=y*Math.sin(tilt)+Z*Math.cos(tilt);const k=3.5/(3.5-Z),px=cx+X*scale*k,py=cy+Y*scale*k;const b=Math.max(0,Math.min(3,Math.floor((Z+1.5)*1.2)));buckets[b].push([px,py,o.size*k])}const colors=['#284a82','#477fc9','#79b3ff','#d0e6ff'];buckets.forEach((arr,i)=>{ctx.fillStyle=colors[i];ctx.beginPath();for(const [x,y,r] of arr){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}ctx.fill()});if(!reduce&&visible)frame=requestAnimationFrame(draw)}new ResizeObserver(resize).observe(hero);resize();if(!reduce){new IntersectionObserver(([e])=>{visible=e.isIntersecting;cancelAnimationFrame(frame);if(visible)frame=requestAnimationFrame(draw)}).observe(hero)}})();
-</script>
-<script>(()=>{const c=document.querySelector('#lab-canvas');if(!c)return;const g=c.getContext('2d');if(!g)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,raf=0,active=false,shape=0;const n=matchMedia('(max-width:700px)').matches?650:1400,points=[];for(let i=0;i<n;i++){const a=i*2.39996323,z=1-2*(i+.5)/n,r=Math.sqrt(1-z*z),b=i*1.61803399;let x=r*Math.cos(a),y=r*Math.sin(a);const k=Math.max(Math.abs(x),Math.abs(y),Math.abs(z));points.push({p:[x,y,z],targets:[[x,y,z],[(.72+.3*Math.cos(b))*Math.cos(a),.3*Math.sin(b),(.72+.3*Math.cos(b))*Math.sin(a)],[x/k*.8,y/k*.8,z/k*.8],[x*(1.2+.65*Math.sin(b)),y*(1.2+.65*Math.cos(a)),z*(1.2+.65*Math.sin(a))]]})}function resize(){const b=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);w=b.width;h=b.height;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);if(reduced)draw(0)}function draw(t){g.clearRect(0,0,w,h);const a=reduced?.6:t*.00045,co=Math.cos(a),si=Math.sin(a),s=Math.min(w,h)*.28;for(const o of points){for(let j=0;j<3;j++)o.p[j]+=(o.targets[shape][j]-o.p[j])*(reduced?1:.055);const [x,y,z]=o.p,X=x*co-z*si,Z=x*si+z*co,Y=y*.94-Z*.34,k=3.8/(3.8-Z);g.fillStyle=Z>0?'#a9d2ff':'#4779b5';g.globalAlpha=.45+.4*Math.max(0,Math.min(1,(Z+1)/2));g.beginPath();g.arc(w/2+X*s*k,h/2+Y*s*k,1.15*k,0,6.283);g.fill()}g.globalAlpha=1;if(active&&!reduced)raf=requestAnimationFrame(draw)}document.querySelectorAll('[data-shape]').forEach(b=>b.addEventListener('click',()=>{shape=Number(b.dataset.shape);document.querySelectorAll('[data-shape]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('#lab-status').textContent='SYSTEM / '+['SPHERE','TORUS','CUBE','DISPERSED'][shape];if(reduced)draw(0)}));new ResizeObserver(resize).observe(c);resize();new IntersectionObserver(([e])=>{active=e.isIntersecting;cancelAnimationFrame(raf);if(active&&!reduced)raf=requestAnimationFrame(draw)}).observe(c)})();</script></body>
-</html>
+        </div></section>
+<section id="contact-plate" class="wrap section contact"><h2>На связи.</h2><p>Исходный код и другие проекты — на GitHub.</p><a class="primary" href="https://github.com/tihonbest" target="_blank" rel="noopener">Профиль GitHub ↗</a><details><summary>Другие контакты</summary><div class="contact-info"><img src="images/photo.jpg" alt="Тихон" loading="lazy"><div><strong>Тихон</strong><br><a href="mailto:tihon848@icloud.com">Email</a></div></div></details></section>
+</main><footer class="wrap">© 2027 Тихон <a href="#top">Наверх ↑</a></footer><script>(()=>{"use strict";const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,mobile=()=>matchMedia("(max-width:700px)").matches;
+let seed=25;const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+const menu=$("#menu"),nav=$("#navlinks");menu.onclick=()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));};nav.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")});document.addEventListener("keydown",e=>{if(e.key==="Escape"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").focus()}});
+const search=$("#search"),cards=$(".project");search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let n=0;cards.forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);if(!c.hidden)n++});$("#search-count").textContent=n+" / "+cards.length;$("#no-results").hidden=n!==0});
+const diplomas=["nto-2023.jpg","nto-2024.jpg","nto-2024-prize.jpg","talent-2025.jpg"];$(".achievement").forEach((card,i)=>{const a=card.querySelector("a"),img=new Image();if(!a||!diplomas[i])return;img.src="images/diplomas/"+diplomas[i];img.loading="lazy";img.alt=card.querySelector("h3").textContent;img.className="diploma";img.onerror=()=>img.remove();card.prepend(img)});
+const labels=[["Аппаратная часть","Печатная плата соединяет компоненты: питание, сигналы и интерфейсы."],["Микросхема","Микроконтроллер обрабатывает входные сигналы и управляет устройством."],["Алгоритм","Программа связывает измерения, обработку данных и действие устройства."]];let stage=0,storyP=0,manualUntil=0,day=2;const days=["Понедельник","Вторник","Среда","Четверг","Пятница"],values=[5,7,8,4,6];function setStage(n){stage=n;$("#story-title").textContent=labels[n][0];$("#story-description").textContent=labels[n][1];$("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.stage===n)))}$("[data-stage]").forEach(b=>b.addEventListener("click",()=>{manualUntil=performance.now()+2600;setStage(+b.dataset.stage);storyP=stage/2;$("#story-progress").style.width=storyP*100+"%";redraw()}));$("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=+b.dataset.day;$("[data-day]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#day-result").textContent=days[day]+" · "+values[day]+" из 10";redraw()}));
+const sections=$("#navlinks a[href^='#']").map(a=>[a,$(a.getAttribute("href"))]);let scrollQueued=false;function syncScroll(){scrollQueued=false;const max=document.documentElement.scrollHeight-innerHeight;$("#progress").style.width=(max?scrollY/max*100:0)+"%";let current=null;sections.forEach(([a,s])=>{if(s&&s.getBoundingClientRect().top<innerHeight*.42)current=a});sections.forEach(([a])=>a.classList.toggle("active",a===current));if(!mobile()&&!reduce&&performance.now()>manualUntil){const tr=$("#story-track"),r=tr.getBoundingClientRect();storyP=clamp((68-r.top)/Math.max(1,tr.offsetHeight-innerHeight+68));const n=Math.min(2,Math.floor(storyP*3));if(n!==stage)setStage(n);$("#story-progress").style.width=storyP*100+"%";} }addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(syncScroll)}},{passive:true});addEventListener("resize",syncScroll);
+const scenes=[];function scene(id,paint){const canvas=$(id),ctx=canvas.getContext("2d");if(!ctx)return;const s={canvas,ctx,w:0,h:0,active:false,x:0,y:0,tx:0,ty:0,paint};scenes.push(s);function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);s.w=r.width;s.h=r.height;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);if(s.w&&s.h)paint(s,performance.now(),true)}new ResizeObserver(resize).observe(canvas);new IntersectionObserver(([e])=>{s.active=e.isIntersecting;if(s.active)start()},{rootMargin:"80px"}).observe(canvas);canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();s.tx=(e.clientX-r.left)/r.width-.5;s.ty=(e.clientY-r.top)/r.height-.5},{passive:true});canvas.addEventListener("pointerleave",()=>{s.tx=s.ty=0});resize();return s}
+let raf=0;function start(){if(!raf&&!reduce&&!document.hidden)raf=requestAnimationFrame(tick)}function tick(t){raf=0;let any=false;for(const s of scenes){if(!s.active||!s.w||!s.h)continue;any=true;s.x=lerp(s.x,s.tx,.08);s.y=lerp(s.y,s.ty,.08);s.paint(s,t,false)}if(any)start()}function redraw(){if(reduce){for(const s of scenes)if(s.w)s.paint(s,performance.now(),true)}else start()}document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else start()});
+function camera(s,ax,ay,scale,cy=.5){const c=Math.cos(ay),d=Math.sin(ay),u=Math.cos(ax),v=Math.sin(ax);return ([x,y,z])=>{const X=x*c+z*d,Z=-x*d+z*c,Y=y*u-Z*v,D=y*v+Z*u,k=6/(6-D);return [s.w*.5+X*scale*k,s.h*cy-Y*scale*k,D,k]}}
+function line(g,P,a,b,color,width=1){const p=P(a),q=P(b);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function faces(box,P,colors){const [x,y,z,w,h,d]=box,V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a,b,c])=>P([x+a*w/2,y+b*h/2,z+c*d/2]));return [[0,1,2,3],[4,5,6,7],[0,4,7,3],[1,5,6,2],[3,2,6,7],[0,1,5,4]].map((f,i)=>({v:f.map(j=>V[j]),d:f.reduce((sum,j)=>sum+V[j][2],0)/4,c:colors[i%colors.length]}))}
+function renderFaces(g,fs){fs.sort((a,b)=>a.d-b.d);for(const f of fs){g.beginPath();f.v.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=f.c;g.fill();g.strokeStyle="#86bfff65";g.lineWidth=.7;g.stroke()}}
+const blue=["#15283f","#1c3550","#102438","#214362","#30608a","#152c44"],silver=["#273748","#354d63","#1b2a3c","#465e74","#7192ac","#20394f"];
+// Particle field samples actual chip geometry: package, die, pins, tracks.
+const particles=Array.from({length:mobile()?950:2000},(_,i)=>{let x,z,y;const m=i%10;if(m<5){x=(random()-.5)*2.7;z=(random()-.5)*2.7;y=.12+(random()-.5)*.12}else if(m<8){const side=i%4,k=Math.floor(random()*13)/12*2.5-1.25,ext=1.4+random()*.48;x=side<2?(side?ext:-ext):k;z=side<2?k:side===2?ext:-ext;y=-.05}else{x=(random()-.5)*1.1;z=(random()-.5)*1.1;y=.32}const a=random()*Math.PI*2,b=random()*2-1,r=Math.sqrt(1-b*b)*(1.6+random()*.6);return{to:[x,y,z],from:[r*Math.cos(a),b*1.7,r*Math.sin(a)],delay:random()*.28,alpha:.4+random()*.6,size:.65+random()*.9}});
+let birth=performance.now(),lastHeroLabel="";$("#replay").onclick=()=>{birth=performance.now();redraw()};if(reduce)$("#replay").hidden=true;
+scene("#hero-scene",(s,t,still)=>{const g=s.ctx;g.clearRect(0,0,s.w,s.h);const elapsed=still?3:(t-birth)/1000,q=smooth(clamp((elapsed-.2)/2.5)),angle=still?-.6:-.58+Math.sin(t*.0003)*.27+s.x*.55,P=camera(s,.74+s.y*.35,angle,Math.min(s.w,s.h)*.205);const bucket=[[],[],[],[]];for(const o of particles){const v=still?1:smooth(clamp((q-o.delay)/(1-o.delay)));const p=P(o.from.map((a,j)=>lerp(a,o.to[j],v)));bucket[clamp(Math.floor((p[2]+2)*1),0,3)].push([p,o])}const colors=["#37628c","#568fca","#8cc7ff","#d4ebff"];bucket.forEach((arr,i)=>{g.fillStyle=colors[i];g.beginPath();for(const [p,o] of arr){const r=o.size*p[3];g.moveTo(p[0]+r,p[1]);g.arc(p[0],p[1],r,0,Math.PI*2)}g.fill()});const str=q<.98?"Сборка из частиц":"Микросхема собрана";if(str!==lastHeroLabel){$("#hero-state").textContent=str;lastHeroLabel=str}});
+// Exploded diagram: circuit board, package, die; scroll expands their spacing.
+let spread=0;scene("#chip-scene",(s,t,still)=>{const g=s.ctx;g.clearRect(0,0,s.w,s.h);spread=lerp(spread,stage,still?1:.075);const P=camera(s,.67+s.y*.24,-.62+s.x*.35,Math.min(s.w,s.h)*.17,.58),sep=.35+spread*.42,base=-.48-sep*.26,pack=base+sep,die=pack+sep*.78;const fs=[];fs.push(...faces([0,base,0,3.35,.17,2.7],P,blue));fs.push(...faces([0,pack,0,1.96,.26,1.96],P,silver));fs.push(...faces([0,die,0,1.04,.12,1.04],P,["#395a85","#4674a1","#2b517a","#5b87b4","#8abce5","#305b84"]));for(let i=0;i<11;i++){const k=(i-5)*.16;fs.push(...faces([k,pack-.06,1.12,.06,.07,.28],P,silver),...faces([k,pack-.06,-1.12,.06,.07,.28],P,silver),...faces([1.12,pack-.06,k,.28,.07,.06],P,silver),...faces([-1.12,pack-.06,k,.28,.07,.06],P,silver))}renderFaces(g,fs);for(let i=0;i<9;i++){const k=(i-4)*.25;line(g,P,[k,base+.095,-1.23],[k,base+.095,-.86],"#6ca9dc",.8);line(g,P,[k,base+.095,-.86],[k*.63,base+.095,-.66],"#6ca9dc",.8);line(g,P,[-1.58,base+.095,k],[-1.18,base+.095,k],"#6ca9dc",.8);line(g,P,[1.58,base+.095,k],[1.18,base+.095,k],"#6ca9dc",.8)}if(stage===2){for(let i=0;i<6;i++){const a=still?i/6:((t*.0007+i/6)%1),p=P([lerp(-1.5,0,a),base+.13,lerp(.8,0,a)]);g.fillStyle="#b5e6ff";g.beginPath();g.arc(p[0],p[1],2.4,0,Math.PI*2);g.fill()}for(let j=0;j<4;j++)line(g,P,[(j-1.5)*.2,die+.068,-.45],[(j-1.5)*.2,die+.068,.45],"#c0e8ff",.8)}});
+// Isometric chart, values match the explicitly synthetic example.
+let rise=0;scene("#chart-scene",(s,t,still)=>{const g=s.ctx;g.clearRect(0,0,s.w,s.h);rise=still?1:lerp(rise,1,.035);const P=camera(s,.35,-.32+s.x*.25,Math.min(s.w,s.h)*.17,.62);let fs=[];for(let y=0;y<=2;y+=.4)line(g,P,[-2.25,y-.8,-.65],[2.25,y-.8,-.65],"#3b526a",.7);for(let i=0;i<5;i++){const h=values[i]*.21*rise,x=(i-2)*.8;const c=i===day?["#275d93","#3378b5","#245c98","#3c91d2","#a1d6ff","#1b4b80"]:blue;fs.push(...faces([x,h/2-.8,0,.56,h,.72],P,c))}renderFaces(g,fs);g.font="12px Arial";g.textAlign="center";for(let i=0;i<5;i++){const x=(i-2)*.8,p=P([x,-.99,.44]),v=P([x,values[i]*.21*rise-.63,0]);g.fillStyle=i===day?"#b8e2ff":"#a3b2c3";g.fillText(["Пн","Вт","Ср","Чт","Пт"][i],p[0],p[1]);g.fillText(String(values[i]),v[0],v[1]-7)}});
+syncScroll();start()})();</script></body></html>
