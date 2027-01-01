@@ -21,10 +21,10 @@
     nav.addEventListener("click", e=>{if(e.target.closest("a"))closeMenu()});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
   }
-  let scrollQueued=false, scrollFraction=0;
+  let scrollQueued=false;
   const spy=$$("#nav-links a[href^='#']").map(a=>[a,$(a.getAttribute("href"))]).filter(pair=>pair[1]);
   function scrollUpdate(){scrollQueued=false;const max=document.documentElement.scrollHeight-innerHeight;const p=max?scrollY/max:0;const bar=$("#reading-progress");if(bar)bar.style.width=clamp(p)*100+"%";
-    scrollFraction=clamp(scrollY/Math.max(1,innerHeight));let active=null;
+    let active=null;
     for(const pair of spy){if(pair[1].getBoundingClientRect().top<Math.min(220,innerHeight*.35))active=pair[0]}
     for(const [a] of spy) a.classList.toggle("active",a===active);
   }
@@ -65,7 +65,6 @@
     return {p,n,idx}
   }
   function lathe(profile,segments=80){const p=[],n=[],idx=[];for(let i=0;i<profile.length;i++){const [y,r]=profile[i],before=profile[Math.max(0,i-1)],after=profile[Math.min(profile.length-1,i+1)],dy=after[0]-before[0],dr=after[1]-before[1],nn=Math.hypot(dy,dr)||1;for(let j=0;j<=segments;j++){const t=j/segments*TAU,c=Math.cos(t),s=Math.sin(t);p.push(r*c,y,r*s);n.push(dy*c/nn,-dr/nn,dy*s/nn);if(i<profile.length-1&&j<segments){const a=i*(segments+1)+j,b=a+segments+1;idx.push(a,b,a+1,a+1,b,b+1)}}}return {p,n,idx}}
-  function sphere(radius,n=32){const profile=[];for(let i=0;i<=n;i++){let a=-Math.PI/2+i/n*Math.PI;profile.push([radius*Math.sin(a),radius*Math.cos(a)])}return lathe(profile,64)}
   function cylinder(r,h){return lathe([[-h/2,0],[-h/2,r*.97],[-h/2+.015,r],[h/2-.015,r],[h/2,r*.97],[h/2,0]],64)}
   const MESH_VERT=[
     "attribute vec3 aPosition; attribute vec3 aNormal;",
@@ -138,35 +137,75 @@
   document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else wake()});
   reduced.addEventListener?.("change",wake);
 
-  // Scene 1: Signal. Solid metal / luminous traces / an independent particle cloud.
+  // Scene 1: an original controller module with three separable layers.
+  function box(width, height, depth) {
+    const p=[], n=[], idx=[];
+    const axes=[width/2,height/2,depth/2];
+    for(let axis=0;axis<3;axis++) for(const sign of [-1,1]){
+      const u=(axis+1)%3, v=(axis+2)%3, offset=p.length/3;
+      const normal=[0,0,0]; normal[axis]=sign;
+      for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+        const point=[0,0,0]; point[axis]=sign*axes[axis];
+        point[u]=x*axes[u]; point[v]=y*axes[v];
+        p.push(...point); n.push(...normal);
+      }
+      const face=sign>0?[0,1,2,0,2,3]:[0,2,1,0,3,2];
+      idx.push(...face.map(i=>i+offset));
+    }
+    return {p,n,idx};
+  }
   let openSignal=false;
   const sigBtn=$("#signal-toggle"),sigStatus=$("#signal-status");
-  if(sigBtn)sigBtn.addEventListener("click",()=>{openSignal=!openSignal;sigBtn.setAttribute("aria-pressed",String(openSignal));sigBtn.innerHTML=openSignal?"Собрать <span>−</span>":"Разобрать <span>＋</span>";if(sigStatus)sigStatus.textContent=openSignal?"Пространственная разборка":"Интерактивная 3D-композиция";$("#hero-stage")?.classList.toggle("exploded",openSignal);wake()});
+  sigBtn?.addEventListener("click",()=>{
+    openSignal=!openSignal;
+    sigBtn.setAttribute("aria-pressed",String(openSignal));
+    sigBtn.innerHTML=openSignal?"Собрать <span>−</span>":"Разобрать <span>＋</span>";
+    sigStatus.textContent=openSignal?"Корпус, плата и процессор":"Интерактивная модель контроллера";
+    $("#hero-stage").classList.toggle("exploded",openSignal);
+    wake();
+  });
   scene("#signal-canvas","#hero-stage",s=>{
     const r=s.engine;
-    const outer=r.mesh(torus(1.66,.075,110,18)),arc=r.mesh(torus(1.36,.16,78,24,.12,TAU*.78)),arcSmall=r.mesh(torus(1.36,.162,28,20,TAU*.83,TAU*.13));
-    const ribbon=r.mesh(torus(1.14,.08,92,20)),trace=r.mesh(torus(1.46,.022,100,12)),center=r.mesh(sphere(.63,36)),centerBand=r.mesh(torus(.64,.021,82,10)),thin=r.mesh(torus(1.79,.018,110,10));
-    const h=[],a=[],seeds=[],N=compact.matches?1400:2800;
-    for(let i=0;i<N;i++){const t=rand()*TAU,v=rand()*TAU,rr=1.78+rand()*.39,rad=.055+rand()*.22;h.push((rr+Math.cos(v)*rad)*Math.cos(t),Math.sin(v)*rad,(rr+Math.cos(v)*rad)*Math.sin(t));const y=rand()*2-1,angle=rand()*TAU,d=1.9+rand()*1.15,j=Math.sqrt(1-y*y)*d;a.push(j*Math.cos(angle),y*d,j*Math.sin(angle));seeds.push(rand())}
-    const points=r.points(h,a,seeds);let expanded=0.82,clock=0;
-    return (time,dt,still)=>{
-      const target=openSignal?1:Math.min(.25,scrollFraction*.3);
-      expanded=still?target:lerp(expanded,target,1-Math.exp(-dt*2.5));clock+=still?0:dt;
-      const e=ease(clamp(expanded)),tilt=s.y*.48,turn=s.x*.65;
-      r.begin(6.55);
-      const size=Math.min(1,Math.max(.75,r.aspect/1.05)),base=chain(scale(size),translate(0,-.03,0),rz(-.19+Math.sin(clock*.3)*.04),ry(.20+turn+Math.sin(clock*.31)*.19),rx(1.02+tilt));
-      const silver=[.32,.40,.56],blue=[.17,.32,.75],dark=[.035,.061,.12],highlight=[.48,.63,.93];
-      r.draw(center,chain(base,ry(clock*.25),scale(1-.12*e)),[.067,.12,.29],.95,1,.06);
-      r.draw(centerBand,chain(base,rx(1.56),ry(clock*.25),scale(1+.25*e)),highlight,.85,1,.17);
-      r.draw(centerBand,chain(base,rz(1.3),ry(clock*.17),scale(1+.25*e)),blue,.85,1,.21);
-      const main=chain(base,translate(0,e*.43,0),ry(clock*.13),rz(e*.23),scale(1+.11*e));
-      r.draw(arc,main,silver,.99);r.draw(arcSmall,main,highlight,.94);r.draw(trace,main,blue,.65,1,.45);
-      const ring2=chain(base,translate(0,-e*.42,0),rx(-.55-e*.32),rz(.5+e*.3),ry(-clock*.12),scale(1+.16*e));
-      r.draw(ribbon,ring2,dark,.99);r.draw(trace,chain(ring2,scale(.78)),[.16,.37,.95],.85,1,.37);
-      const external=chain(base,ry(.21+e*.26),rx(.55+e*.36),rz(.65),scale(1+.12*e));
-      r.draw(outer,external,[.29,.37,.55],.96);r.draw(thin,chain(external,scale(1.03)),[.30,.49,.99],.55,1,.4);
-      r.drawPoints(points,chain(base,rx(.2),ry(clock*.065)),e,still?0:clock);
-    }
+    const mesh=(...dimensions)=>r.mesh(box(...dimensions));
+    const basePlate=mesh(2.60,1.80,.24),board=mesh(2.44,1.64,.085);
+    const chip=mesh(.81,.69,.19),lid=mesh(.66,.54,.045);
+    const trace=mesh(.52,.026,.02),pad=mesh(.106,.15,.033);
+    const contact=mesh(.13,.043,.04),port=mesh(.40,.41,.22);
+    const screw=r.mesh(cylinder(.066,.045)),led=mesh(.10,.10,.048);
+    const graphite=[.057,.074,.09],green=[.055,.29,.24];
+    const copper=[.74,.37,.17],metal=[.48,.52,.55],mint=[.30,.92,.67];
+    let expansion=0, clock=0;
+    return (_time,dt,still)=>{
+      expansion=still?Number(openSignal):lerp(expansion,Number(openSignal),1-Math.exp(-dt*5));
+      clock+=still?0:dt;
+      const e=ease(clamp(expansion));
+      r.begin(7.35);
+      const size=Math.min(1.3,Math.max(.82,r.aspect*1.05));
+      const model=chain(scale(size),rz(-.34),ry(-.32+s.x*.45),rx(.36+s.y*.30+Math.sin(clock*.8)*.055));
+      const enclosure=chain(model,translate(-.49*e,-.20*e,-.46*e));
+      const pcb=chain(model,translate(0,0,.17));
+      const core=chain(model,translate(.44*e,.38*e,.29+.85*e));
+      const place=(parent,part,x,y,z,color,gloss=.6,glow=0)=>
+        r.draw(part,chain(parent,translate(x,y,z)),color,gloss,1,glow);
+      place(enclosure,basePlate,0,0,0,graphite);
+      place(pcb,board,0,0,0,green,.45);
+      for(const x of [-1.06,1.06]) for(const y of [-.66,.66]){
+        r.draw(screw,chain(pcb,translate(x,y,.065),rx(Math.PI/2)),metal,.7);
+      }
+      for(let i=0;i<7;i++){
+        const y=(i-3)*.114;
+        place(pcb,trace,-.68,y,.053,copper);
+        place(pcb,trace,.68,y,.053,copper);
+        place(core,contact,-.44,y,0,metal);
+        place(core,contact,.44,y,0,metal);
+      }
+      for(let i=0;i<8;i++) place(pcb,pad,(i-3.5)*.205,-.71,.055,copper);
+      place(pcb,port,0,.58,.135,metal);
+      place(pcb,led,.77,.59,.075,mint,.25,.24);
+      place(core,chip,0,0,0,graphite,.38);
+      place(core,lid,0,0,.11,[.26,.34,.32],.82);
+      place(core,led,-.22,.15,.14,mint,.28,.28);
+    };
   });
 
   // Scene 2: hourglass. A conceptual glass chamber and a staged falling particle simulation.
