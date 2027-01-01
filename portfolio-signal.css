@@ -152,3 +152,39 @@ dialog{color-scheme:dark;max-width:min(920px,94vw);max-height:90svh;background:#
 @media(prefers-reduced-motion:reduce){.hero .orb-fallback b{transition:none}}
 .hero-scene::after,.hero .orb-fallback::after{content:none}
 @media(min-width:1001px){.hero h1{font-size:clamp(65px,7.15vw,120px)}}
+
+/* Engineering journal */
+.home-page{--paper:#f5f3e9;--electric:#266147}
+.home-page .site-header{background:#101916f5}
+.home-page .site-header nav a:focus-visible,
+.home-page a:focus-visible,.home-page button:focus-visible,.home-page input:focus-visible{
+  outline:2px solid #31895e;outline-offset:4px
+}
+.home-page .hero-copy{max-width:56%}
+.home-page .hero h1{font-size:clamp(57px,6.6vw,109px);line-height:.94;letter-spacing:-.065em}
+.home-page .hero-description{max-width:38ch;margin-top:24px}
+.module-notes{color:#e4f2e9;background:#16231e;border-block:1px solid #b9e3cc29}
+.module-notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.module-notes-grid>div{padding:26px clamp(12px,3vw,48px)}
+.module-notes-grid>div:first-child{padding-left:0}
+.module-notes-grid>div+div{border-left:1px solid #b9e3cc29}
+.module-notes h2{font-size:17px;letter-spacing:0;margin-bottom:7px}
+.module-notes p{font-size:14px;color:#bdcec4;line-height:1.6}
+.home-page .gallery,.home-page .achievements{background:var(--paper)}
+.home-page .journey{background:#e9eee5}
+.home-page .engineering,.home-page .contact{background:#15231e}
+.home-page .work-visual{border-radius:12px}
+.home-page .award{
+  border:1px solid #cacebf;border-radius:10px;
+  background:#fffdf5;padding:clamp(16px,2.4vw,32px)
+}
+.home-page .award-copy{padding:0}
+.home-page .work-copy h3,.home-page .section-heading h2{text-wrap:balance}
+@media(max-width:760px){
+  .home-page .hero-copy{max-width:100%}
+  .home-page .hero h1{font-size:clamp(46px,11vw,68px);line-height:.97}
+  .home-page .hero h1 span br{display:none}
+  .module-notes-grid{grid-template-columns:1fr;padding-block:8px}
+  .module-notes-grid>div{padding:15px 0}
+  .module-notes-grid>div+div{border-left:0;border-top:1px solid #b9e3cc29}
+}

@@ -43,12 +43,6 @@
   }
   const visibilityObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle("visible",e.isIntersecting)),{rootMargin:"40px"});
   $$(".recorder-visual").forEach(el=>visibilityObserver.observe(el));
-  const dialog=$("#diploma-dialog"),diplomaImage=$("#diploma-image"),diplomaPdf=$("#diploma-pdf");let diplomaTrigger=null;
-  if(dialog&&diplomaImage&&diplomaPdf){
-    $$(".diploma-preview").forEach(b=>{b.addEventListener("click",()=>{diplomaTrigger=b;diplomaImage.src=b.dataset.image;diplomaImage.alt=$("img",b)?.alt||"Диплом";diplomaPdf.href=b.dataset.pdf;if(typeof dialog.showModal==="function")dialog.showModal();else location.href=b.dataset.pdf});const img=$("img",b);if(img)img.addEventListener("error",()=>{b.hidden=true})});
-    dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>diplomaTrigger?.focus());
-  }
-
   // Column-major matrices and indexed surfaces.
   function identity(){return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
   function multiply(a,b){const r=new Array(16).fill(0);for(let c=0;c<4;c++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)r[c*4+i]+=a[k*4+i]*b[c*4+k];return r}
@@ -160,7 +154,7 @@
     openSignal=!openSignal;
     sigBtn.setAttribute("aria-pressed",String(openSignal));
     sigBtn.innerHTML=openSignal?"Собрать <span>−</span>":"Разобрать <span>＋</span>";
-    sigStatus.textContent=openSignal?"Корпус, плата и процессор":"Интерактивная модель контроллера";
+    sigStatus.textContent=openSignal?"Корпус, плата и процессор":"Модель электронного модуля";
     $("#hero-stage").classList.toggle("exploded",openSignal);
     wake();
   });
@@ -171,6 +165,9 @@
     const chip=mesh(.81,.69,.19),lid=mesh(.66,.54,.045);
     const trace=mesh(.52,.026,.02),pad=mesh(.106,.15,.033);
     const contact=mesh(.13,.043,.04),port=mesh(.40,.41,.22);
+    const socket=mesh(.29,.24,.025),passive=mesh(.075,.11,.055);
+    const passiveEnd=mesh(.075,.026,.02),silkscreen=mesh(.26,.014,.01);
+    const rail=mesh(2.46,.045,.10),sideRail=mesh(.045,1.68,.10);
     const screw=r.mesh(cylinder(.066,.045)),led=mesh(.10,.10,.048);
     const graphite=[.057,.074,.09],green=[.055,.29,.24];
     const copper=[.74,.37,.17],metal=[.48,.52,.55],mint=[.30,.92,.67];
@@ -182,12 +179,14 @@
       r.begin(7.35);
       const size=Math.min(1.3,Math.max(.82,r.aspect*1.05));
       const model=chain(scale(size),rz(-.34),ry(-.32+s.x*.45),rx(.36+s.y*.30+Math.sin(clock*.8)*.055));
-      const enclosure=chain(model,translate(-.49*e,-.20*e,-.46*e));
+      const enclosure=chain(model,translate(-.64*e,-.43*e,-.62*e));
       const pcb=chain(model,translate(0,0,.17));
-      const core=chain(model,translate(.44*e,.38*e,.29+.85*e));
+      const core=chain(model,translate(.71*e,.62*e,.29+1.05*e));
       const place=(parent,part,x,y,z,color,gloss=.6,glow=0)=>
         r.draw(part,chain(parent,translate(x,y,z)),color,gloss,1,glow);
       place(enclosure,basePlate,0,0,0,graphite);
+      for(const y of [-.84,.84]) place(enclosure,rail,0,y,.13,metal,.72);
+      for(const x of [-1.22,1.22]) place(enclosure,sideRail,x,0,.13,metal,.72);
       place(pcb,board,0,0,0,green,.45);
       for(const x of [-1.06,1.06]) for(const y of [-.66,.66]){
         r.draw(screw,chain(pcb,translate(x,y,.065),rx(Math.PI/2)),metal,.7);
@@ -201,6 +200,12 @@
       }
       for(let i=0;i<8;i++) place(pcb,pad,(i-3.5)*.205,-.71,.055,copper);
       place(pcb,port,0,.58,.135,metal);
+      place(pcb,socket,0,.58,.251,graphite,.18);
+      for(const x of [-.88,-.74,-.60,.59,.73,.87]){
+        place(pcb,passive,x,.43,.068,graphite,.24);
+        for(const y of [.38,.48]) place(pcb,passiveEnd,x,y,.098,metal,.7);
+      }
+      place(pcb,silkscreen,-.76,.58,.049,[.63,.77,.68],.15);
       place(pcb,led,.77,.59,.075,mint,.25,.24);
       place(core,chip,0,0,0,graphite,.38);
       place(core,lid,0,0,.11,[.26,.34,.32],.82);
